@@ -1,0 +1,14 @@
+# Bloquer l'accès direct aux fichiers uploadés
+Options -Indexes
+
+<FilesMatch "\.(php|php5|phtml|php3|php4)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Autoriser uniquement le téléchargement via download.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} ^/uploads/products/
+    RewriteRule ^(.*)$ /digital-hub/download.php [F,L]
+</IfModule>
